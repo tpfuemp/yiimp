@@ -730,6 +730,12 @@ bool client_submit(YAAMP_CLIENT *client, json_value *json_params)
 			client_submit_error(client, job, 23, "Invalid ntime (RandomX epoch)", extranonce2, ntime, nonce);
 			return true;
 		}
+		// Odo: ntime picks the cipher; keep shares in the epoch of their job
+		if (!strcmp(g_stratum_algo, "odo") && strtoul(ntime, NULL, 16) / ODO_SHAPECHANGE_INTERVAL
+				!= strtoul(templ->ntime, NULL, 16) / ODO_SHAPECHANGE_INTERVAL) {
+			client_submit_error(client, job, 23, "Invalid ntime (odo epoch)", extranonce2, ntime, nonce);
+			return true;
+		}
 	}
 
 	YAAMP_SHARE *share = share_find(job->id, extranonce2, ntime, nonce, client->extranonce1);

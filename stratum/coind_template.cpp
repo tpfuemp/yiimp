@@ -323,7 +323,15 @@ YAAMP_JOB_TEMPLATE *coind_create_template(YAAMP_COIND *coind)
        {
        strcpy(params, "[{\"rules\":[\"segwit\",\"mweb\"]}]");
        debuglog("%s mweb enabled\n", coind->symbol);
-       } 
+       }
+
+	// DigiByte: the algo is the second getblocktemplate argument
+	if (!strcmp(g_stratum_algo, "odo")) {
+		size_t n = strlen(params);
+		const char *add = n == 2 ? "{},\"odo\"]" : ",\"odo\"]";
+		if (n >= 2 && params[n - 1] == ']' && n - 1 + strlen(add) < sizeof(params))
+			memcpy(params + n - 1, add, strlen(add) + 1);
+	} 
 
 
 	json_value *json = rpc_call(&coind->rpc, "getblocktemplate", params, coind);

@@ -88,6 +88,7 @@ ALGO("nebhash", sha256_double_hash, 1, 0, NEB, 0)
 ALGO("neoscrypt", neoscrypt_hash, 0x10000, 0, STD, 0)
 ALGO("neoscrypt-xaya", neoscrypt_hash, 0x10000, 0, STD, 0)
 ALGO("nist5", nist5_hash, 1, 0, STD, 0)
+ALGO("odo", odo_hash, 1, 0, STD, 0) // DigiByte odo
 ALGO("pawelhash", pawelhash_hash, 0x100, 0, STD, 0)
 ALGO("penta", penta_hash, 1, 0, STD, 0)
 ALGO("phi", phi_hash, 1, 0, STD, 0)
