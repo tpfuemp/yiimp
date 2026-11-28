@@ -112,6 +112,10 @@ struct YAAMP_JOB_TEMPLATE
 	uint64_t rx_epoch_duration;
 
 	// ethash / etchash work from eth_getWork (0x-prefixed big endian hashes)
+	// Verus solution template and PBaaS header nonce from getblocktemplate
+	char verus_solution[2 * 1344 + 1];
+	char verus_nonce[65];
+
 	// Veil sha256d header from getblocktemplate (sharpcheader, 160 hex)
 	char veil_header[161];
 
