@@ -590,6 +590,9 @@ bool client_submit(YAAMP_CLIENT *client, json_value *json_params)
 	if (is_nebhash)
 		return nebhash_submit(client, json_params);
 
+	if (is_sha256dv)
+		return sha256dv_submit(client, json_params);
+
 	if (is_eth)
 	{
 		if (client->is_xhash_kawpow)

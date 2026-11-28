@@ -194,6 +194,7 @@ int main(int argc, char **argv)
 
 	char num[64];
 	print_field("gbt_params", g_rpc_gbt_params);
+	if (templ->veil_header[0]) print_field("veil_header", templ->veil_header);
 	print_field("version", templ->version);
 	print_field("nbits", templ->nbits);
 	print_field("ntime", templ->ntime);

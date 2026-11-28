@@ -83,6 +83,7 @@ extern bool is_randomscash;
 extern bool is_ethash;
 extern bool is_etchash;
 extern bool is_nebhash;
+extern bool is_sha256dv;
 // protocol families (algos/registry.def); the names above are single algos
 extern bool is_progpow;
 extern bool is_eth;
@@ -195,6 +196,7 @@ extern volatile bool g_exiting;
 #include "protocol/ethash/context.h"
 #include "protocol/ethash/work.h"
 #include "protocol/nebhash/work.h"
+#include "protocol/veil/sha256dv.h"
 
 extern YAAMP_DB *g_db;
 extern YAAMP_ALGO g_algos[];
